@@ -1,11 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cadastro | Videira Tech Hub</title>
 </head>
 <body>
-    
+
+    <h1>Cadastro de usuário</h1>
+
+    <form id="formCadastroUser">
+        <label for="nome">Nome completo:</label>
+        <input type="text" id="nome" name="nome" required>
+
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+
+
+        <label for="senha">Senha:</label>
+        <input type="password" id="senha" name="senha" required>
+
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p id="mensagem"></p>
+
+    <script src="../js/pages/cadastro.js"></script>
+
 </body>
 </html>
