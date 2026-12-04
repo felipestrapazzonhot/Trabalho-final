@@ -209,9 +209,19 @@ app.get('/api/auth/me', (req, res) => {
   res.status(200).json({
     mensagem: 'Você está logado, e com o ID: ' + usuarioId,
   })
-
-
 });
+
+app.post('/api/auth/logout', (req, res) => {
+
+  req.session.destroy((erro) => {
+    if (erro) {
+        return res.status(500).json({ mensagem: 'Erro ao sair' });
+    }
+
+    res.clearCookie('connect.sid');
+    return res.status(204).end();
+});
+})
 
 
 
