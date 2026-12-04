@@ -6,11 +6,16 @@ form.addEventListener('submit', async (event) => {
 
     const dados = {
         nome: document.getElementById('nome').value,
+        descricao: document.getElementById('descricao').value,
+        categorias: document.getElementById('categorias').value,
+        servicos: servicos,
+        telefone: document.getElementById('telefone').value,
         email: document.getElementById('email').value,
-        senha: document.getElementById('senha').value
+        website: document.getElementById('link-site').value,
+
     };
 
-    const resposta = await fetch('/api/usuarios', {
+    const resposta = await fetch('/api/empresas', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -30,7 +35,7 @@ form.addEventListener('submit', async (event) => {
 
 
 const LIMITE = 4;
-    let servicos = []; // <-- SEU ARRAY FICA AQUI
+    let servicos = [];
 
     const input = document.getElementById('servicoInput');
     const btnAdd = document.getElementById('btnAdd');
@@ -91,5 +96,18 @@ const LIMITE = 4;
       e.preventDefault();
       console.log('Array JS:', servicos);
       console.log('String JSON para salvar no SQLite:', hiddenInput.value);
-      alert('Salvo! Veja o console (F12) para ver o array gerado.');
     });
+
+    const inputTelefone = document.getElementById('telefone');
+
+    inputTelefone.addEventListener('input', (e) => {
+    // Remove tudo que não for número e limita a 11 dígitos
+    let valor = e.target.value.replace(/\D/g, '').slice(0, 11);
+
+    // Aplica a formatação (XX) X XXXX-XXXX conforme a quantidade de dígitos
+    valor = valor.replace(/^(\d{2})(\d)/, '($1) $2');
+    valor = valor.replace(/(\(\d{2}\) \d)(\d)/, '$1 $2');
+    valor = valor.replace(/(\d{4})(\d)/, '$1-$2');
+
+    e.target.value = valor;
+});

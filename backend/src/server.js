@@ -215,15 +215,65 @@ app.post('/api/auth/logout', (req, res) => {
 
   req.session.destroy((erro) => {
     if (erro) {
-        return res.status(500).json({ mensagem: 'Erro ao sair' });
+      return res.status(500).json({ mensagem: 'Erro ao sair' });
     }
 
     res.clearCookie('connect.sid');
     return res.status(204).end();
-});
+  });
 })
 
 
+
+
+
+
+app.post('/api/empresas', (req, res) => {
+
+  const usuarioId = req.session.usuarioId;
+
+  if (!usuarioId) {
+    return res.status(401).json({ mensagem: 'Faça login para cadastrar uma empresa' });
+  }
+
+  try {
+
+    const { nome, descricao, categorias, servicos, telefone, email, website } = req.body;
+
+    if (
+      !nome ||
+      !descricao ||
+      !categorias ||
+      !servicos ||
+      servicos.length === 0 ||
+      !telefone ||
+      !email ||
+      !website
+    ) {
+      return res.status(400).json({
+        mensagem: 'Preencha todos os campos obrigatórios'
+      });
+    }
+
+    const resultado = db.prepare(`
+            INSERT INTO empresas (usuario_id, nome, descricao, categoria, servicos, telefone, email, website) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(usuarioId, nome, descricao, categorias, JSON.stringify(servicos), telefone, email, website);
+
+    res.status(201).json({
+      mensagem: 'Empresa cadastrada com sucesso',
+      id: resultado.lastInsertRowid
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      mensagem: 'Erro ao cadastrar usuário'
+    });
+
+  }
+})
 
 
 
