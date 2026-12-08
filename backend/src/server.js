@@ -329,7 +329,7 @@ app.put('/api/empresas/:id', (req, res) => {
 
     res.status(200).json({
       mensagem: 'Empresa atualizada com sucesso',
-      id: resultado_update.req.params.id
+      id: Number(req.params.id)
     });
 
 
@@ -346,6 +346,47 @@ app.put('/api/empresas/:id', (req, res) => {
 
 })
 
+
+
+app.delete('/api/empresas/:id', (req, res) => {
+
+  const usuarioId = req.session.usuarioId;
+
+  if (!usuarioId) {
+    return res.status(401).json({ mensagem: 'Faça login para excluir uma empresa' });
+  }
+
+  try {
+
+    const resultado = db.prepare(`SELECT usuario_id FROM empresas WHERE id = ?`).get(req.params.id);
+
+    if (!resultado) {
+      return res.status(404).json({ mensagem: 'Empresa não encontrada/não existe' });
+    }
+
+    if (resultado.usuario_id !== usuarioId) {
+      return res.status(403).json({ mensagem: 'Você só pode excluir suas próprias empresas' });
+    }
+
+    const resultado_delete = db.prepare(`
+            DELETE FROM empresas WHERE id = ? AND usuario_id = ?
+        `).run(req.params.id, usuarioId);
+
+    return res.status(204).end();
+
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      mensagem: 'Erro ao atualizar empresa'
+    });
+  }
+
+
+})
 
 
 
