@@ -1,33 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro | Videira Tech Hub</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar conta | Videira Tech Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/comum.js" defer></script>
+    <script src="../js/pages/cadastro.js" defer></script>
 </head>
 <body>
-
-    <h1>Cadastro de usuário</h1>
-
-    <form id="formCadastroUser">
-        <label for="nome">Nome completo:</label>
-        <input type="text" id="nome" name="nome" required>
-
-
-        <label for="email">E-mail:</label>
-        <input type="email" id="email" name="email" required>
-
-
-        <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="senha" required>
-
-
-        <button type="submit">Cadastrar</button>
-    </form>
-
-    <p id="mensagem"></p>
-
-    <script src="../js/pages/cadastro.js"></script>
-
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo">
+        <nav class="largura menu" aria-label="Navegação principal">
+            <a href="../index.html"><img class="logo" src="../assets/img/logo.png" alt="Videira Tech Hub"></a>
+            <div class="links">
+                <a href="../index.html">Início</a>
+                <a href="../pages/empresas.html">Empresas</a>
+                <a href="../pages/sobre.html">Sobre</a>
+                <a href="../pages/dashboard.html">Meu painel</a>
+            </div>
+        </nav>
+    </header>
+    <main class="largura secao" id="conteudo">
+        <section class="painel conta">
+            <h1>Criar conta</h1>
+            <form id="form" method="post">
+                <label>Nome <input name="nome" autocomplete="name" required></label>
+                <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+                <label>Senha <input type="password" name="senha" autocomplete="new-password" required></label>
+                <button class="botao" type="submit">Criar conta</button>
+            </form>
+            <p id="mensagem" class="mensagem" role="status"></p>
+            <p>Já tem conta? <a href="login.html">Entre aqui</a></p>
+        </section>
+    </main>
+    <footer class="rodape">
+        <div class="largura">Videira Tech Hub <span>Videira, Santa Catarina</span></div>
+    </footer>
 </body>
 </html>

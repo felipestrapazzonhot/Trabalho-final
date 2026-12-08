@@ -1,113 +1,58 @@
-const form = document.getElementById('formCadastroEmpresa');
+const form = document.getElementById('form');
+const entrar = document.getElementById('entrar');
+const id = new URLSearchParams(location.search).get('id');
 
-form.addEventListener('submit', async (event) => {
+async function abrirFormulario() {
+    try {
+        const usuarioId = await usuarioLogado();
+        if (id !== null) {
+            if (!/^[1-9]\d*$/.test(id)) throw new Error('Empresa não encontrada.');
+            const empresa = await api('/api/empresas/' + id);
+            if (Number(empresa.usuario_id) !== usuarioId) {
+                throw new Error('Você só pode editar suas próprias empresas.');
+            }
+            document.getElementById('titulo').textContent = 'Editar empresa';
+            for (const campo of ['nome', 'descricao', 'telefone', 'email', 'website']) {
+                form.elements[campo].value = empresa[campo] || '';
+            }
+            const categoria = form.elements.categorias;
+            if (empresa.categoria && !Array.from(categoria.options).some(opcao => opcao.value === empresa.categoria)) {
+                categoria.add(new Option(empresa.categoria));
+            }
+            categoria.value = empresa.categoria || '';
+            form.elements.servicos.value = listaDeServicos(empresa.servicos).join('\n');
+        }
+        mensagem('');
+        form.hidden = false;
+    } catch (erro) {
+        entrar.hidden = erro.status !== 401;
+        mensagem(erro.status === 401 ? 'Entre para gerenciar suas empresas.' : erro.message, erro.status !== 401);
+    }
+}
 
-    event.preventDefault();
+form.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    const dados = Object.fromEntries(new FormData(form));
+    for (const campo of Object.keys(dados)) dados[campo] = dados[campo].trim();
+    dados.servicos = dados.servicos.split('\n').map(servico => servico.trim()).filter(Boolean);
 
-    const dados = {
-        nome: document.getElementById('nome').value,
-        descricao: document.getElementById('descricao').value,
-        categorias: document.getElementById('categorias').value,
-        servicos: servicos,
-        telefone: document.getElementById('telefone').value,
-        email: document.getElementById('email').value,
-        website: document.getElementById('link-site').value,
+    if (dados.servicos.length < 1 || dados.servicos.length > 4) {
+        mensagem('Informe entre um e quatro serviços.', true);
+        return;
+    }
 
-    };
-
-    const resposta = await fetch('/api/empresas', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(dados)
-    });
-
-    console.log(resposta.status);
-    const retorno = await resposta.json();
-
-    document.getElementById('mensagem').textContent = retorno.mensagem;
+    const botao = form.querySelector('button');
+    botao.disabled = true;
+    mensagem('Salvando empresa…');
+    try {
+        if (id === null) await api('/api/empresas', 'POST', dados);
+        else await api('/api/empresas/' + id, 'PUT', dados);
+        location.href = 'dashboard.html?salvo=1';
+    } catch (erro) {
+        entrar.hidden = erro.status !== 401;
+        mensagem(erro.message, true);
+        botao.disabled = false;
+    }
 });
 
-
-
-
-
-
-const LIMITE = 4;
-    let servicos = [];
-
-    const input = document.getElementById('servicoInput');
-    const btnAdd = document.getElementById('btnAdd');
-    const tagsContainer = document.getElementById('tagsContainer');
-    const contador = document.getElementById('contador');
-    const hiddenInput = document.getElementById('servicosHidden');
-
-    function atualizarTela() {
-      tagsContainer.innerHTML = '';
-
-      // Cria visualmente cada tag
-      servicos.forEach((servico, index) => {
-        const tag = document.createElement('div');
-        tag.className = 'tag';
-        tag.innerHTML = `${servico} <span onclick="removerServico(${index})">×</span>`;
-        tagsContainer.appendChild(tag);
-      });
-
-      // Atualiza o input oculto em formato JSON para o SQLite
-      hiddenInput.value = JSON.stringify(servicos);
-      contador.textContent = `${servicos.length} de ${LIMITE} serviços adicionados`;
-
-      // Bloqueia o campo se atingir o limite de 4
-      const atingiuLimite = servicos.length >= LIMITE;
-      input.disabled = atingiuLimite;
-      btnAdd.disabled = atingiuLimite;
-      input.placeholder = atingiuLimite ? 'Limite máximo atingido' : 'Ex: Consultoria, Design...';
-    }
-
-    function adicionarServico() {
-      const valor = input.value.trim();
-
-      // Validações: não vazio, dentro do limite e sem duplicados
-      if (valor && servicos.length < LIMITE && !servicos.includes(valor)) {
-        servicos.push(valor);
-        input.value = '';
-        atualizarTela();
-      }
-      input.focus();
-    }
-
-    function removerServico(index) {
-      servicos.splice(index, 1);
-      atualizarTela();
-    }
-
-    // Eventos de clique e tecla Enter
-    btnAdd.addEventListener('click', adicionarServico);
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault(); // Evita enviar o formulário ao apertar Enter
-        adicionarServico();
-      }
-    });
-
-    // Exemplo de envio do formulário
-    document.getElementById('formCadastroEmpresa').addEventListener('submit', (e) => {
-      e.preventDefault();
-      console.log('Array JS:', servicos);
-      console.log('String JSON para salvar no SQLite:', hiddenInput.value);
-    });
-
-    const inputTelefone = document.getElementById('telefone');
-
-    inputTelefone.addEventListener('input', (e) => {
-    // Remove tudo que não for número e limita a 11 dígitos
-    let valor = e.target.value.replace(/\D/g, '').slice(0, 11);
-
-    // Aplica a formatação (XX) X XXXX-XXXX conforme a quantidade de dígitos
-    valor = valor.replace(/^(\d{2})(\d)/, '($1) $2');
-    valor = valor.replace(/(\(\d{2}\) \d)(\d)/, '$1 $2');
-    valor = valor.replace(/(\d{4})(\d)/, '$1-$2');
-
-    e.target.value = valor;
-});
+abrirFormulario();

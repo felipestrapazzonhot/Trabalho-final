@@ -1,11 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu painel | Videira Tech Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/comum.js" defer></script>
+    <script src="../js/pages/dashboard.js" defer></script>
 </head>
 <body>
-    
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo">
+        <nav class="largura menu" aria-label="Navegação principal">
+            <a href="../index.html"><img class="logo" src="../assets/img/logo.png" alt="Videira Tech Hub"></a>
+            <div class="links">
+                <a href="../index.html">Início</a>
+                <a href="../pages/empresas.html">Empresas</a>
+                <a href="../pages/sobre.html">Sobre</a>
+                <a href="../pages/dashboard.html" aria-current="page">Meu painel</a>
+            </div>
+        </nav>
+    </header>
+    <main class="largura secao" id="conteudo">
+        <h1>Meu painel</h1>
+        <p id="mensagem" class="mensagem" role="status">Verificando sua sessão…</p>
+        <a id="entrar" class="botao" href="login.html" hidden>Entrar</a>
+        <section id="painel" hidden>
+            <div class="linha">
+                <h2>Minhas empresas</h2>
+                <div class="acoes">
+                    <a class="botao" href="cadastro-empresa.html">Cadastrar empresa</a>
+                    <button class="botao secundario" id="sair" type="button">Sair</button>
+                </div>
+            </div>
+            <div id="lista" class="grade"></div>
+        </section>
+    </main>
+    <footer class="rodape">
+        <div class="largura">Videira Tech Hub <span>Videira, Santa Catarina</span></div>
+    </footer>
 </body>
 </html>

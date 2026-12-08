@@ -1,32 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Videira Tech Hub</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Início | Videira Tech Hub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/comum.js" defer></script>
+    <script src="./js/pages/index.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">
-                <a href=""><img src="assets/img/Logo Videira Tech Hub com Ícone de Rede em Gradiente.png" alt="" srcset=""></a>
-            </div>
-
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo">
+        <nav class="largura menu" aria-label="Navegação principal">
+            <a href="./index.html"><img class="logo" src="./assets/img/logo.png" alt="Videira Tech Hub"></a>
             <div class="links">
-                <a href="">Home</a>
-                <a href="pages/empresas.html">Empresas</a>
-                <a href="pages/sobre.html">Sobre</a>
-            </div>
-
-            <div class="links-form">
-                <a href="pages/login.html">Entrar</a>
-                <a href="pages/cadastro.html">Cadastrar</a>
+                <a href="./index.html" aria-current="page">Início</a>
+                <a href="./pages/empresas.html">Empresas</a>
+                <a href="./pages/sobre.html">Sobre</a>
+                <a href="./pages/dashboard.html">Meu painel</a>
             </div>
         </nav>
     </header>
-
-    
-
-    
+    <main id="conteudo">
+        <section class="apresentacao">
+            <div class="largura capa">
+                <div>
+                    <p class="local">VIDEIRA · SANTA CATARINA</p>
+                    <h1>Tecnologia de <span>Videira e região.</span></h1>
+                    <p class="descricao">Encontre empresas de tecnologia, conheça seus serviços e descubra com quem falar para tirar seu projeto do papel.</p>
+                    <div class="acoes">
+                        <a class="botao" href="pages/empresas.html">Explorar empresas →</a>
+                        <a class="botao secundario" href="pages/cadastro.html">Criar conta</a>
+                    </div>
+                </div>
+                <img src="assets/img/regiao.png" alt="Imagem ilustrativa de uma cidade catarinense em um vale">
+            </div>
+        </section>
+        <section class="largura secao" aria-labelledby="titulo-empresas">
+            <div class="linha">
+                <h2 id="titulo-empresas">Empresas do catálogo</h2>
+                <a href="pages/empresas.html">Ver todas →</a>
+            </div>
+            <p id="mensagem" class="mensagem" role="status"></p>
+            <div id="lista" class="grade"></div>
+        </section>
+    </main>
+    <footer class="rodape">
+        <div class="largura">Videira Tech Hub <span>Videira, Santa Catarina</span></div>
+    </footer>
 </body>
 </html>

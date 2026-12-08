@@ -279,6 +279,81 @@ app.post('/api/empresas', (req, res) => {
 
 
 
+
+
+
+
+
+
+
+app.put('/api/empresas/:id', (req, res) => {
+
+  const usuarioId = req.session.usuarioId;
+
+  if (!usuarioId) {
+    return res.status(401).json({ mensagem: 'Faça login para editar uma empresa' });
+  }
+
+  try {
+
+    const resultado = db.prepare(`SELECT usuario_id FROM empresas WHERE id = ?`).get(req.params.id);
+
+    if (!resultado) {
+      return res.status(404).json({ mensagem: 'Empresa não encontrada/não existe' });
+    }
+
+    if (resultado.usuario_id !== usuarioId) {
+      return res.status(403).json({ mensagem: 'Você só pode editar suas próprias empresas' });
+    }
+
+    const { nome, descricao, categorias, servicos, telefone, email, website } = req.body;
+
+    if (
+      !nome ||
+      !descricao ||
+      !categorias ||
+      !servicos ||
+      servicos.length === 0 ||
+      !telefone ||
+      !email ||
+      !website
+    ) {
+      return res.status(400).json({
+        mensagem: 'Falta algum campo obrigatório'
+      });
+    }
+
+    const resultado_update = db.prepare(`
+            UPDATE empresas SET nome = ?, descricao = ?, categoria = ?, servicos = ?, telefone = ?, email = ?, website = ? WHERE id = ? AND usuario_id = ?
+        `).run(nome, descricao, categorias, JSON.stringify(servicos), telefone, email, website, req.params.id, usuarioId);
+
+    res.status(200).json({
+      mensagem: 'Empresa atualizada com sucesso',
+      id: resultado_update.req.params.id
+    });
+
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      mensagem: 'Erro ao atualizar empresa'
+    });
+  }
+
+
+})
+
+
+
+
+
+
+
+
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 });

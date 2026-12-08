@@ -1,69 +1,57 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cadastro Empresa | Videira Tech Hub</title>
-  </head>
-  <body>
-    <h1>Cadastro de Empresa</h1>
-
-    <form id="formCadastroEmpresa">
-      <label for="nome">Nome completo:</label>
-      <input type="text" id="nome" name="nome" required />
-
-      <label for="email">Descrição:</label>
-      <input type="text" id="descricao" name="descricao" required />
-
-      <label for="categorias">Selecione uma categoria:</label>
-      <select name="categorias" id="categorias" required>
-        <option value="">--- Selecione ---</option>
-        <option value="Desenvolvimento Web">Desenvolvimento Web</option>
-        <option value="Automação e IA">Automação e IA</option>
-        <option value="Marketing Digital">Marketing Digital</option>
-        <option value="Cibersegurança e Cloud">Cibersegurança e Cloud</option>
-      </select>
-
-      <label for="servicoInput"><strong>Serviços da Empresa (Máx. 4)</strong></label>
-
-      <div class="input-box" style="margin-top: 6px">
-        <input
-          type="text"
-          id="servicoInput"
-          placeholder="Ex: Consultoria, Design..."
-        />
-        <button type="button" id="btnAdd" class="btn-add">Adicionar</button>
-      </div>
-
-      <!-- Onde as tags aparecem -->
-      <div id="tagsContainer" class="tags-container"></div>
-      <div id="contador" class="contador">0 de 4 serviços adicionados</div>
-
-      <!-- Input oculto que guarda o JSON pronto para o SQLite -->
-      <input type="hidden" name="servicos" id="servicosHidden" value="[]" />
-
-      <label for="telefone">Telefone:</label>
-      <input
-        type="tel"
-        name="telefone"
-        id="telefone"
-        placeholder="(00) 0 0000-0000"
-        pattern="\(\d{2}\) \d \d{4}-\d{4}"
-        maxlength="16"
-        required
-      />
-
-      <label for="email">E-mail:</label>
-      <input type="email" id="email" name="email" required/>
-
-      <label for="link-site">Link do seu site:</label>
-      <input type="url" name="link-site" id="link-site" required/> 
-
-      <button type="submit">Cadastrar Empresa</button>
-    </form>
-
-    <p id="mensagem"></p>
-
-    <script src="../js/pages/cadastro-empresa.js"></script>
-  </body>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastrar empresa | Videira Tech Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/comum.js" defer></script>
+    <script src="../js/pages/cadastro-empresa.js" defer></script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo">
+        <nav class="largura menu" aria-label="Navegação principal">
+            <a href="../index.html"><img class="logo" src="../assets/img/logo.png" alt="Videira Tech Hub"></a>
+            <div class="links">
+                <a href="../index.html">Início</a>
+                <a href="../pages/empresas.html">Empresas</a>
+                <a href="../pages/sobre.html">Sobre</a>
+                <a href="../pages/dashboard.html">Meu painel</a>
+            </div>
+        </nav>
+    </header>
+    <main class="largura secao" id="conteudo">
+        <a href="dashboard.html">← Voltar ao painel</a>
+        <h1 id="titulo">Cadastrar empresa</h1>
+        <p id="mensagem" class="mensagem" role="status">Verificando sua sessão…</p>
+        <a id="entrar" class="botao" href="login.html" hidden>Entrar</a>
+        <form id="form" class="painel formulario" method="post" hidden>
+            <label>Nome da empresa <input name="nome" required></label>
+            <label>Categoria
+                <select name="categorias" required>
+                    <option value="">Selecione</option>
+                    <option>Desenvolvimento Web</option>
+                    <option>Automação e IA</option>
+                    <option>Marketing Digital</option>
+                    <option>Cibersegurança e Cloud</option>
+                </select>
+            </label>
+            <label class="inteiro">Descrição <textarea name="descricao" rows="3" required></textarea></label>
+            <label class="inteiro">Serviços
+                <textarea name="servicos" rows="4" required placeholder="Um serviço por linha, até quatro"></textarea>
+            </label>
+            <label>Telefone <input type="tel" name="telefone" required placeholder="(49) 99999-9999"></label>
+            <label>E-mail <input type="email" name="email" required></label>
+            <label class="inteiro">Site <input type="url" name="website" required placeholder="https://exemplo.com.br"></label>
+            <div class="acoes inteiro">
+                <button class="botao" type="submit">Salvar empresa</button>
+                <a href="dashboard.html">Cancelar</a>
+            </div>
+        </form>
+    </main>
+    <footer class="rodape">
+        <div class="largura">Videira Tech Hub <span>Videira, Santa Catarina</span></div>
+    </footer>
+</body>
 </html>

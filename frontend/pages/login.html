@@ -1,29 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Videira Tech Hub</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar | Videira Tech Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/comum.js" defer></script>
+    <script src="../js/pages/login.js" defer></script>
 </head>
 <body>
-
-    <h1>Login de usuário</h1>
-
-    <form id="formLogin">
-        <label for="email">E-mail:</label>
-        <input type="email" id="email" name="email" required>
-
-
-        <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="senha" required>
-
-
-        <button type="submit">Login</button>
-    </form>
-
-    <p id="mensagem"></p>
-
-    <script src="../js/pages/login.js"></script>
-
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo">
+        <nav class="largura menu" aria-label="Navegação principal">
+            <a href="../index.html"><img class="logo" src="../assets/img/logo.png" alt="Videira Tech Hub"></a>
+            <div class="links">
+                <a href="../index.html">Início</a>
+                <a href="../pages/empresas.html">Empresas</a>
+                <a href="../pages/sobre.html">Sobre</a>
+                <a href="../pages/dashboard.html">Meu painel</a>
+            </div>
+        </nav>
+    </header>
+    <main class="largura secao" id="conteudo">
+        <section class="painel conta">
+            <h1>Entrar</h1>
+            <form id="form" method="post">
+                
+                <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+                <label>Senha <input type="password" name="senha" autocomplete="current-password" required></label>
+                <button class="botao" type="submit">Entrar</button>
+            </form>
+            <p id="mensagem" class="mensagem" role="status"></p>
+            <p>Primeira vez aqui? <a href="cadastro.html">Crie uma conta</a></p>
+        </section>
+    </main>
+    <footer class="rodape">
+        <div class="largura">Videira Tech Hub <span>Videira, Santa Catarina</span></div>
+    </footer>
 </body>
 </html>

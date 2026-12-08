@@ -1,11 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perfil da empresa | Videira Tech Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/comum.js" defer></script>
+    <script src="../js/pages/empresa.js" defer></script>
 </head>
 <body>
-    
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo">
+        <nav class="largura menu" aria-label="Navegação principal">
+            <a href="../index.html"><img class="logo" src="../assets/img/logo.png" alt="Videira Tech Hub"></a>
+            <div class="links">
+                <a href="../index.html">Início</a>
+                <a href="../pages/empresas.html">Empresas</a>
+                <a href="../pages/sobre.html">Sobre</a>
+                <a href="../pages/dashboard.html">Meu painel</a>
+            </div>
+        </nav>
+    </header>
+    <main class="largura secao" id="conteudo">
+        <a href="empresas.html">← Voltar ao catálogo</a>
+        <h1 id="nome">Perfil da empresa</h1>
+        <p id="mensagem" class="mensagem" role="status"></p>
+        <div id="perfil" class="perfil" hidden>
+            <section class="painel">
+                <p class="categoria" id="categoria"></p>
+                <h2>Sobre a empresa</h2>
+                <p id="descricao"></p>
+                <h2>Serviços</h2>
+                <ul id="servicos"></ul>
+            </section>
+            <aside class="painel">
+                <h2>Contato</h2>
+                <p id="telefone"></p>
+                <p id="email"></p>
+                <a id="website" hidden>Visitar site →</a>
+            </aside>
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="largura">Videira Tech Hub <span>Videira, Santa Catarina</span></div>
+    </footer>
 </body>
 </html>
