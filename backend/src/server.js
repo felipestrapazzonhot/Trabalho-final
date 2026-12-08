@@ -6,6 +6,8 @@ require('dotenv').config();
 const app = express();
 const port = 3000;
 const path = require('node:path');
+const https = require('node:https');
+const fs = require('node:fs');
 
 app.use(express.json()); // middleware que transforma json para dados na req.body
 
@@ -16,7 +18,7 @@ app.use(session({
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
-    secure: false
+    secure: true
   }
 }));
 
@@ -34,32 +36,29 @@ app.use(express.static(
 
 
 //GETS - BUSCA NO BANCO E RETORNE JSON
-app.get('/', (req, res) => {
-  res.send('Ta funfando o server');
-});
-
 app.get('/api/usuarios', (req, res) => {
-
   try {
-    const usuarios = db.prepare("SELECT * FROM usuarios").all();
-    res.json(usuarios);
+    const usuarios = db.prepare('SELECT id, nome FROM usuarios').all();
+    return res.json(usuarios);
   } catch (erro) {
-
-    res.status(500).json({ erro: erro.message })
+    console.error(erro);
+    return res.status(500).json({ mensagem: 'Erro ao listar usuários' });
   }
 });
 
 app.get('/api/usuarios/:id', (req, res) => {
   try {
-    const usuario = db.prepare('SELECT * FROM usuarios WHERE id = ?').get(req.params.id);
+    const usuario = db.prepare('SELECT id, nome FROM usuarios WHERE id = ?')
+      .get(req.params.id);
 
     if (!usuario) {
-      return res.status(404).json({ mensagem: 'Não encontrado' });
+      return res.status(404).json({ mensagem: 'Usuário não encontrado' });
     }
 
-    res.json(usuario);
+    return res.json(usuario);
   } catch (erro) {
-    res.status(500).json({ erro: erro.message });
+    console.error(erro);
+    return res.status(500).json({ mensagem: 'Erro ao buscar usuário' });
   }
 });
 
@@ -395,6 +394,11 @@ app.delete('/api/empresas/:id', (req, res) => {
 
 
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
+const opcoesHttps = {
+  key: fs.readFileSync(path.join(__dirname, '../../certs/localhost-key.pem')),
+  cert: fs.readFileSync(path.join(__dirname, '../../certs/localhost.pem'))
+};
+
+https.createServer(opcoesHttps, app).listen(port, 'localhost', () => {
+  console.log(`Servidor em https://localhost:${port}`);
 });
