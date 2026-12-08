@@ -1,3 +1,5 @@
 # Variáveis de ambiente
 .env
 .env.*
+/certs/
+node_modules/
