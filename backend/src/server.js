@@ -91,6 +91,23 @@ app.get('/api/empresas/:id', (req, res) => {
 
 
 
+function textoValido(valor, limite) {
+  return typeof valor === 'string'
+    && valor.trim().length > 0
+    && valor.length <= limite;
+}
+
+function emailValido(email) {
+  return textoValido(email, 254)
+    && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
+function senhaValidaParaBcrypt(senha) {
+  return typeof senha === 'string'
+    && senha.length > 0
+    && Buffer.byteLength(senha, 'utf8') <= 72;
+}
+
 
 
 
@@ -105,13 +122,33 @@ app.post('/api/usuarios', async (req, res) => {
 
   try {
 
-    const { nome, email, senha } = req.body;
+    const { nome, email, senha } = req.body ?? {};
 
     if (!nome || !email || !senha) {
       return res.status(400).json({
         mensagem: 'Preencha todos os campos'
       });
     }
+
+    if (!textoValido(nome, 100)) {
+      return res.status(400).json({
+        mensagem: 'Informe um nome de até 100 caracteres'
+      });
+    }
+
+    if (!emailValido(email)) {
+      return res.status(400).json({
+        mensagem: 'Informe um e-mail válido de até 254 caracteres'
+      });
+    }
+
+    if (!senhaValidaParaBcrypt(senha)) {
+      return res.status(400).json({
+        mensagem: 'Informe uma senha de até 72 bytes'
+      });
+    }
+
+
 
     const saltRounds = 10;
 
@@ -120,7 +157,7 @@ app.post('/api/usuarios', async (req, res) => {
     const resultado = db.prepare(`
             INSERT INTO usuarios (nome, email, senha_hash)
             VALUES (?, ?, ?)
-        `).run(nome, email, senhaHash);
+        `).run(nome.trim(), email.trim(), senhaHash);
 
     res.status(201).json({
       mensagem: 'Usuário cadastrado com sucesso',
@@ -147,8 +184,9 @@ app.post('/api/usuarios', async (req, res) => {
 
 //LOGIN VIA POST VINDO DO LOGIN.JS
 app.post('/api/auth/login', async (req, res) => {
+
   try {
-    const { email, senha } = req.body;
+    const { email, senha } = req.body ?? {};
 
     if (!email || !senha) {
       return res.status(400).json({
@@ -156,9 +194,21 @@ app.post('/api/auth/login', async (req, res) => {
       });
     }
 
+    if (!emailValido(email)) {
+      return res.status(400).json({
+        mensagem: 'Informe um e-mail válido de até 254 caracteres'
+      });
+    }
+
+    if (!senhaValidaParaBcrypt(senha)) {
+      return res.status(400).json({
+        mensagem: 'Informe uma senha de até 72 bytes'
+      });
+    }
+
     const usuario = db.prepare(`
             SELECT * FROM usuarios WHERE email = ?
-        `).get(email);
+        `).get(email.trim());
 
 
     if (!usuario) {
@@ -226,13 +276,44 @@ app.post('/api/auth/logout', (req, res) => {
 
 
 
-
+//CADASTRA EMRPESAS
 app.post('/api/empresas', (req, res) => {
 
   const usuarioId = req.session.usuarioId;
 
   if (!usuarioId) {
     return res.status(401).json({ mensagem: 'Faça login para cadastrar uma empresa' });
+  }
+
+  function textoValido(valor, limite) {
+      return typeof valor === 'string'
+      && valor.trim().length > 0
+      && valor.length <= limite;
+    }
+
+    function validarEmpresa(dados) {
+      if (!textoValido(dados.nome, 100)) {
+        return 'Informe um nome de até 100 caracteres.';
+      }
+
+      if (!textoValido(dados.descricao, 500)) {
+        return 'Informe uma descrição de até 500 caracteres.';
+      }
+
+      if (!Array.isArray(dados.servicos)
+          || dados.servicos.length < 1
+          || dados.servicos.length > 4
+          || !dados.servicos.every(servico => textoValido(servico, 80))) {
+        return 'Informe de 1 a 4 serviços, com até 80 caracteres cada.';
+      }
+
+      return null;
+  }
+
+  const erroValidacao = validarEmpresa(req.body ?? {});
+
+  if (erroValidacao) {
+    return res.status(400).json({ mensagem: erroValidacao });
   }
 
   try {
@@ -284,13 +365,44 @@ app.post('/api/empresas', (req, res) => {
 
 
 
-
+//EDICAO EMPRESA - PUT
 app.put('/api/empresas/:id', (req, res) => {
 
   const usuarioId = req.session.usuarioId;
 
   if (!usuarioId) {
     return res.status(401).json({ mensagem: 'Faça login para editar uma empresa' });
+  }
+
+  function textoValido(valor, limite) {
+      return typeof valor === 'string'
+      && valor.trim().length > 0
+      && valor.length <= limite;
+    }
+
+    function validarEmpresa(dados) {
+      if (!textoValido(dados.nome, 100)) {
+        return 'Informe um nome de até 100 caracteres.';
+      }
+
+      if (!textoValido(dados.descricao, 500)) {
+        return 'Informe uma descrição de até 500 caracteres.';
+      }
+
+      if (!Array.isArray(dados.servicos)
+          || dados.servicos.length < 1
+          || dados.servicos.length > 4
+          || !dados.servicos.every(servico => textoValido(servico, 80))) {
+        return 'Informe de 1 a 4 serviços, com até 80 caracteres cada.';
+      }
+
+      return null;
+  }
+
+  const erroValidacao = validarEmpresa(req.body ?? {});
+
+  if (erroValidacao) {
+    return res.status(400).json({ mensagem: erroValidacao });
   }
 
   try {

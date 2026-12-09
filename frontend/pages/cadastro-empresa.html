@@ -27,7 +27,7 @@
         <p id="mensagem" class="mensagem" role="status">Verificando sua sessão…</p>
         <a id="entrar" class="botao" href="login.html" hidden>Entrar</a>
         <form id="form" class="painel formulario" method="post" hidden>
-            <label>Nome da empresa <input name="nome" required></label>
+            <label>Nome da empresa <input name="nome" required maxlength="100"></label>
             <label>Categoria
                 <select name="categorias" required>
                     <option value="">Selecione</option>
@@ -37,13 +37,13 @@
                     <option>Cibersegurança e Cloud</option>
                 </select>
             </label>
-            <label class="inteiro">Descrição <textarea name="descricao" rows="3" required></textarea></label>
+            <label class="inteiro">Descrição <textarea name="descricao" rows="3" required maxlength="500"></textarea></label>
             <label class="inteiro">Serviços
-                <textarea name="servicos" rows="4" required placeholder="Um serviço por linha, até quatro"></textarea>
+                <textarea name="servicos" rows="4" required placeholder="Um serviço por linha, até quatro" maxlength="323"></textarea>
             </label>
-            <label>Telefone <input type="tel" name="telefone" required placeholder="(49) 99999-9999"></label>
-            <label>E-mail <input type="email" name="email" required></label>
-            <label class="inteiro">Site <input type="url" name="website" required placeholder="https://exemplo.com.br"></label>
+            <label>Telefone <input type="tel" name="telefone" required placeholder="(49) 99999-9999" maxlength="20"></label>
+            <label>E-mail <input type="email" name="email" required maxlength="254"></label>
+            <label class="inteiro">Site <input type="url" name="website" required placeholder="https://exemplo.com.br" maxlength="2048"></label>
             <div class="acoes inteiro">
                 <button class="botao" type="submit">Salvar empresa</button>
                 <a href="dashboard.html">Cancelar</a>
